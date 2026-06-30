@@ -1,0 +1,122 @@
+<!--
+File: index.html
+GUI Assignment 5: Implementing a Bit of Scrabble with Drag-and-Drop
+Salim Jday, UMass Lowell Computer Science, Salim_Jday@student.uml.edu
+COMP 4610 GUI Programming I, Summer 2026
+Created June 24, 2026
+
+The one-line version of the game. The user drags letter tiles from the rack to a
+single 15-square row of the Scrabble board, the word and score update in real
+time, and "Submit Word" banks the score and returns the tiles to the rack.
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>A Bit of Scrabble &mdash; Single Line</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- jQuery UI theme: needed so the draggable/droppable widgets and the
+         blank-tile dialog look right -->
+    <link
+      rel="stylesheet"
+      href="https://code.jquery.com/ui/1.13.2/themes/smoothness/jquery-ui.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="page-single">
+    <h1>A Bit of Scrabble</h1>
+    <p class="subtitle">
+      Drag tiles from your rack onto the row to spell a word, then press
+      <strong>Submit Word</strong>. Bonus squares and tile values are scored for
+      you.
+    </p>
+
+    <div class="scoreboard">
+      <div class="stat">
+        <span class="label">Total Score</span>
+        <span class="value" id="totalScore">0</span>
+      </div>
+      <div class="stat">
+        <span class="label">Words Played</span>
+        <span class="value" id="wordsPlayed">0</span>
+      </div>
+      <div class="stat current">
+        <span class="label">Current Word</span>
+        <span class="value" id="currentWord">&mdash;</span>
+      </div>
+      <div class="stat">
+        <span class="label">This Word</span>
+        <span class="value" id="currentScore">0</span>
+      </div>
+      <div class="stat">
+        <span class="label">Tiles in Hand</span>
+        <span class="value" id="handCount">0</span>
+      </div>
+    </div>
+
+    <!-- the one row of the board; the script fills #board with the squares -->
+    <h2>Board</h2>
+    <div class="board-wrap">
+      <div id="board"></div>
+    </div>
+
+    <ul class="legend">
+      <li>
+        <span class="chip prem-dl"></span> DL &ndash; double letter (that tile
+        &times;2)
+      </li>
+      <li>
+        <span class="chip prem-dw"></span> DW &ndash; double word (whole word
+        &times;2)
+      </li>
+    </ul>
+
+    <!-- the rack: the script fills #rackTiles with draggable tile images -->
+    <h2 class="rack-heading">Your Rack</h2>
+    <div class="rack" id="rack">
+      <span id="rackTiles"></span>
+    </div>
+
+    <div class="controls">
+      <button id="submitBtn" type="button">Submit Word</button>
+      <button id="recallBtn" type="button" class="secondary">
+        Recall Tiles
+      </button>
+      <button id="redealBtn" type="button" class="secondary">
+        New Tiles (I'm stuck)
+      </button>
+      <button id="newGameBtn" type="button" class="secondary">New Game</button>
+    </div>
+
+    <p class="message info" id="message"></p>
+
+    <h2>Words You've Played</h2>
+    <div class="history">
+      <ul id="historyList"></ul>
+    </div>
+
+    <p class="note">
+      Rules in this version: the first tile can go anywhere on the row; after
+      that, each new tile must touch the ones already down (no gaps), or it
+      bounces back to the rack. A tile dropped off the board also bounces back,
+      and once a tile is on the board it stays put until you Submit or Recall.
+      Submitting scores the word and sends your tiles back to the rack, so your
+      deck of letters stays the same until you press New Game. Each word can
+      only be scored once per game.
+    </p>
+
+    <!-- libraries first (jQuery, then jQuery UI), then the provided tile data
+         (Prof. Heines' ScrabbleTiles), then my board layouts, then my game -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <script src="graphics_data/Scrabble_Pieces_AssociativeArray_Jesse.js"></script>
+    <script src="js/scrabble-data.js"></script>
+    <script src="js/scrabble.js"></script>
+
+    <script>
+      $(function () {
+        initScrabble(SINGLE_LINE_LAYOUT);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+# editor / OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# zip archives (the submission zip and the provided tile zip are not needed in the repo)
+*.zip

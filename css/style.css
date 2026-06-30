@@ -1,0 +1,373 @@
+/*
+    File: css/style.css
+    GUI Assignment 5: Implementing a Bit of Scrabble with Drag-and-Drop
+    Salim Jday, UMass Lowell Computer Science, Salim_Jday@student.uml.edu
+    COMP 4610 GUI Programming I, Summer 2026
+    Created June 24, 2026
+
+    Styles for index.html plus the Scrabble bonus-square colours and the wooden tile rack.
+*/
+
+/* base */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #2b2b2b;
+  background-color: #f3f4f6;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 28px 24px 60px 24px;
+}
+
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px;
+  color: #1f3a5f;
+  margin: 0 0 4px 0;
+}
+
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  color: #1f3a5f;
+  margin: 22px 0 8px 0;
+}
+
+.subtitle {
+  color: #5a6473;
+  margin: 0 0 8px 0;
+}
+
+/* scoreboard */
+.scoreboard {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.stat {
+  flex: 1 1 0;
+  min-width: 120px;
+  background-color: #ffffff;
+  border: 1px solid #d4d8de;
+  border-radius: 6px;
+  padding: 10px 14px;
+  text-align: center;
+}
+
+.stat .label {
+  display: block;
+  font-size: 13px;
+  color: #5a6473;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat .value {
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  font-weight: bold;
+  color: #1f3a5f;
+}
+
+/* the "current word" stat gets to stretch since the word can be long */
+.stat.current {
+  flex: 2 1 0;
+  background-color: #1f3a5f;
+  border-color: #16293f;
+}
+
+.stat.current .label {
+  color: #c6d2e2;
+}
+
+.stat.current .value {
+  color: #ffffff;
+  letter-spacing: 2px;
+}
+
+/* the board */
+.board-wrap {
+  overflow-x: auto; /* small screens can scroll the board sideways */
+  padding-bottom: 6px;
+}
+
+#board {
+  display: inline-block;
+  background-color: #2f6f4f;
+  padding: 6px;
+  border-radius: 6px;
+}
+
+.board-row {
+  display: flex;
+}
+
+.square {
+  position: relative;
+  box-sizing: border-box;
+  width: 58px;
+  height: 58px;
+  margin: 1px;
+  overflow: hidden;
+}
+
+/* the square graphic that fills each square (the drop target) */
+.square-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* the two bonus-square colours, used by the legend chips below the board */
+.prem-dl {
+  background-color: #aed7ee;
+} /* double letter, light blue */
+.prem-dw {
+  background-color: #f3b3c0;
+} /* double word, pink */
+
+/* a target glows while a tile is being dragged, the glow is drawn as an overlay so it shows ON TOP of the square image. */
+.square-legal::after,
+.square-hover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.square-legal::after {
+  box-shadow: inset 0 0 0 3px #f0c419;
+}
+
+/* the square right under the cursor highlights more strongly */
+.square-hover::after {
+  box-shadow: inset 0 0 0 4px #f5a623;
+  background-color: rgba(245, 166, 35, 0.2);
+}
+
+/* tiles */
+.tile {
+  display: block;
+  border-radius: 4px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* a tile placed on a board square sits on top of the square image and fills it */
+.board-tile {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  z-index: 2;
+}
+
+/* the chosen letter shown over a blank tile */
+.blank-letter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  font-weight: bold;
+  color: #2b2b2b;
+  pointer-events: none;
+}
+
+/* the rack */
+h2.rack-heading {
+  margin-bottom: 6px;
+}
+
+/* the provided wooden tile holder */
+.rack {
+  position: relative;
+  width: 560px;
+  max-width: 100%;
+  height: 159px;
+  background: url("../graphics_data/scrabble-tile-holder-406774_640.png")
+    no-repeat;
+  background-size: 100% 100%;
+}
+
+/* the tiles sit in a centred row */
+#rackTiles {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 40px;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.rack-tile {
+  width: 54px;
+  height: 54px;
+  cursor: grab;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.3);
+}
+
+.rack-tile:active {
+  cursor: grabbing;
+}
+
+/* controls */
+.controls {
+  margin: 18px 0 8px 0;
+}
+
+button {
+  font-size: 15px;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: #1f3a5f;
+  border: none;
+  border-radius: 4px;
+  padding: 9px 16px;
+  margin: 0 6px 6px 0;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #16293f;
+}
+
+button:disabled {
+  background-color: #aab2bd;
+  cursor: default;
+}
+
+button.secondary {
+  color: #1f3a5f;
+  background-color: #ffffff;
+  border: 1px solid #1f3a5f;
+}
+
+button.secondary:hover {
+  background-color: #e8edf4;
+}
+
+button.secondary:disabled {
+  color: #aab2bd;
+  border-color: #cfd4db;
+  background-color: #ffffff;
+  cursor: default;
+}
+
+/* the status line under the controls */
+.message {
+  min-height: 24px;
+  margin: 6px 0 0 0;
+  font-weight: bold;
+}
+
+.message.info {
+  color: #1f3a5f;
+}
+.message.warn {
+  color: #b25e00;
+}
+
+/* legend */
+.legend {
+  margin: 6px 0 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 14px;
+  color: #5a6473;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #b9b29a;
+  border-radius: 3px;
+  vertical-align: middle;
+}
+
+/* word history */
+.history {
+  background-color: #ffffff;
+  border: 1px solid #d4d8de;
+  border-radius: 6px;
+  padding: 8px 16px;
+  max-width: 460px;
+}
+
+#historyList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#historyList li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid #eef0f3;
+}
+
+#historyList li:last-child {
+  border-bottom: none;
+}
+
+.hist-word {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #1f3a5f;
+}
+
+.hist-score {
+  color: #5a6473;
+}
+
+#blankDialog {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+#blankLetter {
+  width: 60px;
+  font-size: 22px;
+  text-align: center;
+  text-transform: uppercase;
+  padding: 6px;
+  border: 1px solid #b8bec8;
+  border-radius: 4px;
+}
+
+.hint {
+  color: #5a6473;
+  font-size: 14px;
+}
+.error-hint {
+  color: #b23a3a;
+  font-weight: bold;
+}
+
+/* small print / instructions */
+.note {
+  color: #5a6473;
+  font-size: 14px;
+}
